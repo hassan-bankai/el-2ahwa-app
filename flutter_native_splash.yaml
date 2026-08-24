@@ -1,0 +1,10 @@
+flutter_native_splash:
+  # Android 11 and below: use the full gradient background.
+  color: "#083E50"
+  image: assets/icons/splash_screen.png
+ 
+
+  # Android 12+: system splash uses a single opaque background color.
+  android_12:
+    color: "#083E50"
+    image: assets/icons/splash_android12.png
