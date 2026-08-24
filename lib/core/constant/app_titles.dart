@@ -1,0 +1,17 @@
+class AppTitles {
+  AppTitles._();
+  static const String onboardingTitle1 = 'مرحبا بك في القهوة';
+  static const String onboardingTitle2 = 'العبوا سوا ';
+  static const String onboardingTitle3 =
+      'مع وجود الذكاء الاصطناعي اللي هيدير القاعدة';
+}
+
+class AppDescriptions {
+  AppDescriptions._();
+  static const String onboardingDescription1 =
+      'استمتع بأجواء القهوة والعب مع أصحابك وعيش التجربة اجتماعية فريدة من نوعها.';
+  static const String onboardingDescription2 =
+      'تقدر تلعب مع أصحابك العاب القهوة اللي اتعودنا عليها';
+  static const String onboardingDescription3 =
+      'الذكاء الاصطناعي هيضيف تحديات وفعاليات جديدة وهتعيشوا جو مختلف تماما ';
+}

@@ -1,0 +1,25 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:qahwa/core/di/service_locator.dart';
+import 'package:qahwa/core/routing/app_routes.dart';
+
+import 'package:qahwa/feature/onboarding/presentation/view/screens/onboarding_screen.dart';
+import 'package:qahwa/feature/onboarding/presentation/view_model/cubit/onboarding_cubit.dart';
+
+class AppRouter {
+  AppRouter._();
+
+  static Route<dynamic> generateRoute(RouteSettings settings) {
+    switch (settings.name) {
+      case AppRoutes.onboardingRoute:
+        return MaterialPageRoute(
+          builder: (context) => BlocProvider(
+            create: (context) => serviceLocator<OnboardingCubitCubit>(),
+            child: const OnboardingScreen(),
+          ),
+        );
+      default:
+        return MaterialPageRoute(builder: (context) => const Scaffold());
+    }
+  }
+}
