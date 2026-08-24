@@ -94,14 +94,11 @@ ThemeData appTheme = ThemeData(
     ),
     prefixIconColor: const Color(0xFFD4C4B7),
     suffixIconColor: const Color(0xFFD4C4B7),
-
-    // الحدود في الحالة الافتراضية
     border: OutlineInputBorder(
       borderRadius: BorderRadius.circular(12.0),
       borderSide: const BorderSide(color: Color(0xFF3D3025), width: 1),
     ),
 
-    // الحدود في حالة التمكين (غير مضغوط عليه)
     enabledBorder: OutlineInputBorder(
       borderRadius: BorderRadius.circular(12.0),
       borderSide: BorderSide(
@@ -110,7 +107,6 @@ ThemeData appTheme = ThemeData(
       ),
     ),
 
-    // الحدود عند الضغط والكتابة (Focus)
     focusedBorder: OutlineInputBorder(
       borderRadius: BorderRadius.circular(12.0),
       borderSide: const BorderSide(color: Color(0xFFD4A373), width: 1.2),
