@@ -15,3 +15,12 @@ class AppDescriptions {
   static const String onboardingDescription3 =
       'الذكاء الاصطناعي هيضيف تحديات وفعاليات جديدة وهتعيشوا جو مختلف تماما ';
 }
+
+class AppStrings {
+  const AppStrings._();
+  static const String appName = 'القهوة';
+  static const String next = 'التالي';
+  static const String skip = 'تخطي';
+  static const String done = 'تم';
+  static const String start = 'ابدأ';
+}

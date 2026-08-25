@@ -5,6 +5,7 @@ import 'package:qahwa/core/routing/app_routes.dart';
 
 import 'package:qahwa/feature/onboarding/presentation/view/screens/onboarding_screen.dart';
 import 'package:qahwa/feature/onboarding/presentation/view_model/cubit/onboarding_cubit.dart';
+import 'package:qahwa/test.dart';
 
 class AppRouter {
   AppRouter._();
@@ -14,8 +15,15 @@ class AppRouter {
       case AppRoutes.onboardingRoute:
         return MaterialPageRoute(
           builder: (context) => BlocProvider(
-            create: (context) => serviceLocator<OnboardingCubitCubit>(),
+            create: (context) => serviceLocator<OnboardingCubit>(),
             child: const OnboardingScreen(),
+          ),
+        );
+      case AppRoutes.testRoute:
+        return MaterialPageRoute(
+          builder: (context) => BlocProvider(
+            create: (context) => serviceLocator<OnboardingCubit>(),
+            child: const TestScreen(),
           ),
         );
       default:

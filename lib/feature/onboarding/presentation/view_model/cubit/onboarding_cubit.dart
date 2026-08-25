@@ -6,15 +6,13 @@ import 'package:qahwa/feature/onboarding/presentation/view_model/cubit/intent_on
 import 'package:qahwa/feature/onboarding/presentation/view_model/cubit/onboarding_state.dart';
 
 @injectable
-class OnboardingCubitCubit extends Cubit<OnboardingState> {
-  OnboardingCubitCubit(
-    this.saveOnboardingSeenUseCase,
-    this.isOnboardingSeenUseCase,
-  ) : super(OnboardingInitial());
+class OnboardingCubit extends Cubit<OnboardingState> {
+  OnboardingCubit(this.saveOnboardingSeenUseCase, this.isOnboardingSeenUseCase)
+    : super(OnboardingInitial());
   final SaveOnboardingSeenUseCase saveOnboardingSeenUseCase;
   final IsOnboardingSeenUseCase isOnboardingSeenUseCase;
   int currentPageIndex = 0;
-  void changePage(int index) {
+  void _changePage(int index) {
     currentPageIndex = index;
     emit(OnboardingPageChanged(index));
   }
@@ -43,7 +41,7 @@ class OnboardingCubitCubit extends Cubit<OnboardingState> {
   void intent(OnboardingIntent intent) {
     switch (intent) {
       case IntentOnboardingPageChanged():
-        changePage(intent.index);
+        _changePage(intent.index);
       case IntentFinishOnboarding():
         _finishOnboarding();
       case IntentIsOnboardingSeen():

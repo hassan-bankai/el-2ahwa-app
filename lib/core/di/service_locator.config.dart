@@ -46,8 +46,8 @@ extension GetItInjectableX on _i174.GetIt {
       () =>
           _i553.SaveOnboardingSeenUseCase(gh<_i441.OnboardingRepoInterface>()),
     );
-    gh.factory<_i348.OnboardingCubitCubit>(
-      () => _i348.OnboardingCubitCubit(
+    gh.factory<_i348.OnboardingCubit>(
+      () => _i348.OnboardingCubit(
         gh<_i553.SaveOnboardingSeenUseCase>(),
         gh<_i474.IsOnboardingSeenUseCase>(),
       ),
