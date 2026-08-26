@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:qahwa/core/constant/app_spacing.dart';
+import 'package:qahwa/core/theme/app_color.dart';
+import 'package:qahwa/core/theme/app_theme.dart';
 import 'package:qahwa/feature/onboarding/data/model/onboading_data_list.dart';
 import 'package:qahwa/feature/onboarding/presentation/view/widgets/btn_section.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
@@ -25,8 +26,8 @@ class TitleAndDescWidget extends StatelessWidget {
           effect: ExpandingDotsEffect(
             dotWidth: 10,
             dotHeight: 10,
-            activeDotColor: const Color(0xffF2BE8C),
-            dotColor: const Color(0xff3D332B),
+            activeDotColor: AppColor.primaryColor,
+            dotColor: AppColor.onboardingCardColor,
           ),
         ),
 
@@ -34,11 +35,7 @@ class TitleAndDescWidget extends StatelessWidget {
 
         Text(
           onboardingList[currentIndex].title,
-          style: GoogleFonts.ibmPlexSansArabic(
-            fontSize: 32,
-            fontWeight: FontWeight.bold,
-            color: const Color(0xffF2BE8C),
-          ),
+          style: appTheme.textTheme.labelLarge,
           textAlign: .center,
         ),
         verticalSpace(20),
@@ -47,10 +44,7 @@ class TitleAndDescWidget extends StatelessWidget {
           padding: EdgeInsets.symmetric(horizontal: AppSpacing.x3),
           child: Text(
             onboardingList[currentIndex].description,
-            style: GoogleFonts.ibmPlexSansArabic(
-              color: Colors.white.withValues(alpha: 0.7),
-              fontSize: 18,
-            ),
+            style: appTheme.textTheme.labelSmall,
             textAlign: TextAlign.center,
           ),
         ),

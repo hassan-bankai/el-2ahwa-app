@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:qahwa/core/di/service_locator.dart';
 import 'package:qahwa/core/routing/app_routes.dart';
+import 'package:qahwa/feature/auth/presentation/screens/login_screen.dart';
 
 import 'package:qahwa/feature/onboarding/presentation/view/screens/onboarding_screen.dart';
 import 'package:qahwa/feature/onboarding/presentation/view_model/cubit/onboarding_cubit.dart';
@@ -19,15 +20,10 @@ class AppRouter {
             child: const OnboardingScreen(),
           ),
         );
-      case AppRoutes.testRoute:
-        return MaterialPageRoute(
-          builder: (context) => BlocProvider(
-            create: (context) => serviceLocator<OnboardingCubit>(),
-            child: const TestScreen(),
-          ),
-        );
+      case AppRoutes.loginRoute:
+        return MaterialPageRoute(builder: (context) => const LoginScreen());
       default:
-        return MaterialPageRoute(builder: (context) => const Scaffold());
+        return MaterialPageRoute(builder: (context) => const TestScreen());
     }
   }
 }

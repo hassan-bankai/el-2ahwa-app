@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:qahwa/core/constant/app_strings.dart';
 import 'package:qahwa/core/routing/app_routes.dart';
+import 'package:qahwa/core/theme/app_color.dart';
+import 'package:qahwa/core/theme/app_decoration.dart';
+import 'package:qahwa/core/theme/app_theme.dart';
 import 'package:qahwa/feature/onboarding/data/model/onboading_data_list.dart';
 import 'package:qahwa/feature/onboarding/presentation/view_model/cubit/onboarding_cubit.dart';
 import 'package:qahwa/feature/onboarding/presentation/view_model/cubit/intent_onbording.dart';
@@ -25,22 +27,16 @@ class BtnSection extends StatelessWidget {
           title: AppStrings.skip,
           onTap: () {
             context.read<OnboardingCubit>().intent(IntentFinishOnboarding());
-            Navigator.pushReplacementNamed(context, AppRoutes.testRoute);
+            Navigator.pushReplacementNamed(context, AppRoutes.loginRoute);
           },
-          color: const Color(0xff1C1500),
+          color: AppColor.backgroundColor,
 
-          textColor: Color(0xffB8906A),
+          textColor: AppColor.secondaryBtnTextColor,
+          boxShadow: [],
         ),
         Spacer(),
         CommonBtn(
-          boxShadow: [
-            BoxShadow(
-              color: Colors.white,
-              blurRadius: 8,
-              spreadRadius: 1,
-              offset: Offset(0.5, 1),
-            ),
-          ],
+          boxShadow: AppDecoration.commonBtnDecoration.boxShadow,
           title: currentIndex == onboardingList.length - 1
               ? AppStrings.start
               : AppStrings.next,
@@ -52,7 +48,7 @@ class BtnSection extends StatelessWidget {
             if (isLastPage) {
               cubit.intent(IntentFinishOnboarding());
 
-              Navigator.pushReplacementNamed(context, AppRoutes.testRoute);
+              Navigator.pushReplacementNamed(context, AppRoutes.loginRoute);
               return;
             }
 
@@ -91,18 +87,15 @@ class CommonBtn extends StatelessWidget {
         child: Container(
           alignment: .center,
           height: 50,
-          decoration: BoxDecoration(
-            borderRadius: .circular(16),
-            color: color ?? Color(0xffD4A373),
+          decoration: AppDecoration.commonBtnDecoration.copyWith(
             boxShadow: boxShadow,
+            color: color ?? AppColor.primaryColor,
           ),
           child: Text(
             title,
             textAlign: .center,
-            style: GoogleFonts.ibmPlexSansArabic(
-              fontSize: 16,
-              fontWeight: FontWeight.bold,
-              color: textColor ?? const Color(0xff1A120B),
+            style: appTheme.textTheme.displayMedium?.copyWith(
+              color: textColor ?? AppColor.primaryBtnTextColor,
             ),
           ),
         ),
