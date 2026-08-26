@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:qahwa/core/theme/app_color.dart';
 
 ThemeData appTheme = ThemeData(
@@ -7,7 +8,7 @@ ThemeData appTheme = ThemeData(
   elevatedButtonTheme: ElevatedButtonThemeData(
     style: ElevatedButton.styleFrom(
       backgroundColor: AppColor.primaryColor,
-      foregroundColor: AppColor.primaryButtonTextColor,
+      foregroundColor: AppColor.primaryBtnTextColor,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
       textStyle: TextStyle(fontSize: 20, fontWeight: FontWeight.w600),
       maximumSize: Size(double.infinity, 56),
@@ -15,9 +16,7 @@ ThemeData appTheme = ThemeData(
     ),
   ),
   textButtonTheme: TextButtonThemeData(
-    style: TextButton.styleFrom(
-      foregroundColor: AppColor.primaryButtonTextColor,
-    ),
+    style: TextButton.styleFrom(foregroundColor: AppColor.primaryBtnTextColor),
   ),
   splashFactory: NoSplash.splashFactory,
   scaffoldBackgroundColor: AppColor.backgroundColor,
@@ -30,11 +29,29 @@ ThemeData appTheme = ThemeData(
     ),
   ),
   textTheme: TextTheme(
+    /// Onboarding labels
+    labelSmall: GoogleFonts.ibmPlexSansArabic(
+      color: Colors.white.withValues(alpha: 0.7),
+      fontSize: 18,
+    ),
+    labelLarge: GoogleFonts.ibmPlexSansArabic(
+      fontSize: 32,
+      fontWeight: FontWeight.bold,
+      color: const Color(0xffF2BE8C),
+    ),
+
     /// Log In Text
-    displayMedium: TextStyle(
+    displaySmall: TextStyle(
       color: Color(0xFFD4C4B7),
       fontSize: 14,
       fontWeight: FontWeight.w500,
+    ),
+
+    ///btn text
+    displayMedium: GoogleFonts.ibmPlexSansArabic(
+      fontSize: 16,
+      fontWeight: FontWeight.bold,
+      color: AppColor.primaryBtnTextColor,
     ),
 
     /// Large Headlines
