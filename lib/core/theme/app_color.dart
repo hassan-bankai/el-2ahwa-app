@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 class AppColor {
+  AppColor._();
   static const Color primaryColor = Color(0xFFD4A373);
   static const Color backgroundColor = Color(0xFF1C1500);
   static const Color primaryTextColor = Color(0xFFF1DFD3);

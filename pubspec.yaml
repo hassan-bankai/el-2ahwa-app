@@ -30,19 +30,23 @@ environment:
 dependencies:
   animate_do: ^5.1.0
   bloc: ^9.2.1
-  cached_network_image: ^3.4.1
+  cached_network_image: ^4.0.0
   carousel_slider: ^5.1.2
   cupertino_icons: ^1.0.8
   dio: ^5.10.0
   equatable: ^2.1.0
+  firebase_auth: ^6.6.1
+  firebase_core: ^4.14.0
+  firebase_messaging: ^16.6.0
   flutter:
     sdk: flutter
   flutter_bloc: ^9.1.1
   flutter_launcher_icons: ^0.14.4
   flutter_native_splash: ^2.4.8
-  flutter_secure_storage: ^10.3.1
+  flutter_secure_storage: ^11.0.0
   flutter_slidable: ^4.0.3
   flutter_svg: ^2.3.0
+  font_awesome_flutter: ^11.0.0
   get_it: ^9.2.1
   google_fonts: ^8.2.0
   image_picker: ^1.2.3
@@ -53,8 +57,8 @@ dependencies:
   meta: ^1.18.0
   pretty_dio_logger: ^1.4.0
   shared_preferences: ^2.2.0
-  shimmer: ^3.0.0
-  smooth_page_indicator: ^2.0.1
+  shimmer: ^4.0.0
+  smooth_page_indicator: ^3.0.0
   stream_transform: ^2.1.1
   toastification: ^3.2.0
 

@@ -1,14 +1,14 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:qahwa/core/common/widgets/custom_btn_widget.dart';
 import 'package:qahwa/core/common/widgets/custom_divider.dart';
-import 'package:qahwa/core/common/widgets/custom_text_form_field.dart';
 import 'package:qahwa/core/constant/app_assets.dart';
 import 'package:qahwa/core/constant/app_spacing.dart';
 import 'package:qahwa/core/constant/app_strings.dart';
 import 'package:qahwa/core/theme/app_color.dart';
 import 'package:qahwa/core/theme/app_theme.dart';
-import 'package:qahwa/core/utils/validator.dart';
+import 'package:qahwa/feature/auth/presentation/widgets/login_text_form_field_section.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -60,45 +60,9 @@ class _LoginScreenState extends State<LoginScreen> {
                   child: Column(
                     crossAxisAlignment: .end,
                     children: [
-                      Text(
-                        AppStrings.userNameOrEmail,
-                        style: appTheme.textTheme.labelMedium?.copyWith(
-                          fontWeight: .w300,
-                        ),
-                      ),
-                      verticalSpace(8),
-                      CustomTextFormField(
-                        controller: emailController,
-                        validator: Validator.validateEmail,
-                        hintText: AppStrings.enterEmail,
-                        keyboardType: TextInputType.emailAddress,
-                        action: TextInputAction.next,
-                        suffixWidget: const Icon(
-                          Icons.person_2_outlined,
-                          color: AppColor.secondaryTextColor,
-                          weight: 2,
-                        ),
-                      ),
-                      verticalSpace(16),
-                      Text(
-                        AppStrings.password,
-                        style: appTheme.textTheme.labelMedium?.copyWith(
-                          fontWeight: .w300,
-                        ),
-                      ),
-                      verticalSpace(8),
-                      CustomTextFormField(
-                        isPassword: true,
-                        controller: passwordController,
-                        validator: Validator.validatePassword,
-                        hintText: AppStrings.enterPassword,
-                        keyboardType: TextInputType.visiblePassword,
-                        action: TextInputAction.done,
-                        suffixWidget: const Icon(
-                          Icons.lock_outline,
-                          weight: 2,
-                          color: AppColor.secondaryTextColor,
-                        ),
+                      LoginTextFormFieldSection(
+                        email: emailController,
+                        password: passwordController,
                       ),
                       verticalSpace(8),
                       Align(
@@ -142,9 +106,15 @@ class _LoginScreenState extends State<LoginScreen> {
                             borderRadius: BorderRadius.circular(AppSpacing.x1),
                           ),
                         ),
-                        child: Text(
-                          AppStrings.loginWithGoogle,
-                          style: appTheme.textTheme.labelMedium,
+                        child: Row(
+                          mainAxisAlignment: .center,
+                          children: [
+                            SvgPicture.asset(AppAssets.googleLogo),
+                            Text(
+                              AppStrings.loginWithGoogle,
+                              style: appTheme.textTheme.labelMedium,
+                            ),
+                          ],
                         ),
                       ),
                       verticalSpace(AppSpacing.x3),

@@ -1,0 +1,46 @@
+{
+  "project_info": {
+    "project_number": "168879166944",
+    "project_id": "al-qahwa-aedc2",
+    "storage_bucket": "al-qahwa-aedc2.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:168879166944:android:038e8243e41711fff14785",
+        "android_client_info": {
+          "package_name": "com.example.qahwa"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "168879166944-8djgkra7b72gikuui3ougq883dsdcr0d.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDtuikgYPnfyT2UXJMP9x-qVhSy-KoBwDU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "168879166944-8djgkra7b72gikuui3ougq883dsdcr0d.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "168879166944-emjlgdp5qkatl5m1srojk4rvc5dbpjei.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.qahwa"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
