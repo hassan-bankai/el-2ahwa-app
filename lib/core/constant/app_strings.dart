@@ -39,6 +39,7 @@ class AppStrings {
   static const String successRegisterMessage =
       'Your account has been created successfully.';
   static const String loginSuccessMessage = 'Login successfully';
+  static const String errorTitle = 'حدث خطأ';
 
   // =========================
   // Form Labels

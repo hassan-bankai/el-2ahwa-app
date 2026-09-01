@@ -8,7 +8,7 @@ import 'package:qahwa/core/constant/app_spacing.dart';
 import 'package:qahwa/core/constant/app_strings.dart';
 import 'package:qahwa/core/theme/app_color.dart';
 import 'package:qahwa/core/theme/app_theme.dart';
-import 'package:qahwa/feature/auth/presentation/widgets/login_text_form_field_section.dart';
+import 'package:qahwa/feature/auth/login/presentation/view/widgets/login_text_form_field_section.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});

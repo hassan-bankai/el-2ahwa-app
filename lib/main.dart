@@ -5,11 +5,13 @@ import 'package:qahwa/core/di/service_locator.dart';
 import 'package:qahwa/core/routing/app_router.dart';
 import 'package:qahwa/core/storage/storage_key.dart';
 import 'package:qahwa/core/theme/app_color.dart';
+import 'package:firebase_core/firebase_core.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await SharedPref.init();
   await configureDependencies();
+  await Firebase.initializeApp();
   runApp(const MyApp());
 }
 
