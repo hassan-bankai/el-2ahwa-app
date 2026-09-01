@@ -23,4 +23,58 @@ class AppStrings {
   static const String skip = 'تخطي';
   static const String done = 'تم';
   static const String start = 'ابدأ';
+  static const String loginWelcomeMessage = 'مرحباً بك في قعدتك المفضلة';
+  static const String loginBtn = 'دخول';
+
+  // =========================
+  // Authentication
+  // =========================
+  static const String loginWithGoogle = 'الدخول بحساب جوجل';
+  static const String signUp = 'إنشاء حساب';
+
+  static const String alreadyHaveAccount = 'Already have an account? ';
+  static const String dontHaveAccount = "ليس لديك حساب؟ ";
+
+  static const String successRegisterToastMessage = 'Register successfully';
+  static const String successRegisterMessage =
+      'Your account has been created successfully.';
+  static const String loginSuccessMessage = 'Login successfully';
+
+  // =========================
+  // Form Labels
+  // =========================
+  static const String userNameOrEmail = 'اسم المستخدم او البريد الالكتروني';
+  static const String email = 'الايميل';
+  static const String phoneNumber = 'رقم الهاتف';
+  static const String password = 'كلمة المرور';
+  static const String confirmPassword = 'تاكيد كلمة المرور';
+
+  // =========================
+  // Form Hints
+  // =========================
+  static const String enterUserName = 'ادخل اسمك';
+  static const String enterEmail = 'ادخل بريدك الالكتروني';
+  static const String enterPhoneNumber = 'ادخل رقمك';
+  static const String enterPassword = 'ادخل كلمة المرور';
+  static const String enterConfirmPassword = 'ادخل كلمة المرور';
+  static const String forgetPassword = 'نسيت كلمة المرور؟';
+  // =========================
+  // Validation
+  // =========================
+  static const String emailCannotBeEmpty = 'Email cannot be empty';
+  static const String invalidEmail = 'Enter a valid email address';
+
+  static const String passwordCannotBeEmpty = 'Password cannot be empty';
+  static const String invalidPassword = 'Enter a valid password';
+
+  static const String confirmPasswordNotMatch =
+      'Confirm password must match the password';
+
+  static const String nameCannotBeEmpty = 'Name cannot be empty';
+
+  static const String phoneCannotBeEmpty = 'Phone number cannot be empty';
+  static const String invalidPhoneNumber = 'Enter a valid phone number';
+
+  static const String codeCannotBeEmpty = 'Code cannot be empty';
+  static const String invalidCode = 'Code should be at least 6 digits';
 }

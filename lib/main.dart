@@ -21,9 +21,11 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       onGenerateRoute: AppRouter.generateRoute,
-      initialRoute: SharedPref.getBool(StorageKey.isOnboardingSeen)
-          ? AppRoutes.loginRoute
-          : AppRoutes.onboardingRoute,
+      initialRoute: AppRoutes.loginRoute,
+      //initialRoute:
+      //SharedPref.getBool(StorageKey.isOnboardingSeen)
+      //  ? AppRoutes.loginRoute
+      // : AppRoutes.onboardingRoute,
       theme: ThemeData(scaffoldBackgroundColor: AppColor.backgroundColor),
     );
   }

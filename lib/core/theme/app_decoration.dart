@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:qahwa/core/constant/app_spacing.dart';
 import 'package:qahwa/core/theme/app_color.dart';
 
 abstract class AppDecoration {
@@ -14,5 +15,12 @@ abstract class AppDecoration {
         offset: Offset(0.5, 1),
       ),
     ],
+  );
+  static ButtonStyle btnStyle = FilledButton.styleFrom(
+    backgroundColor: AppColor.primaryColor,
+    foregroundColor: AppColor.primaryBtnTextColor,
+    shape: RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(AppSpacing.x1),
+    ),
   );
 }
