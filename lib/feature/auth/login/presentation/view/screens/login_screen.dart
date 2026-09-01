@@ -96,10 +96,9 @@ class _LoginScreenState extends State<LoginScreen> {
                           alignment: Alignment.centerRight,
                           child: InkWell(
                             onTap: () {
-                              context.read<LoginCubit>().intent(
-                                ForgotPasswordSubmitted(
-                                  email: emailController.text,
-                                ),
+                              Navigator.pushNamed(
+                                context,
+                                AppRoutes.forgetPasswordRoute,
                               );
                             },
                             child: Text(

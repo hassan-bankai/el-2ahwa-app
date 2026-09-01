@@ -40,6 +40,9 @@ class AppStrings {
       'Your account has been created successfully.';
   static const String loginSuccessMessage = 'Login successfully';
   static const String errorTitle = 'حدث خطأ';
+  static const String forgetPasswordTitle = 'نسيت كلمة المرور؟';
+  static const String forgetPasswordDescription =
+      'أدخل بريدك الإلكتروني المرتبط بحسابك، وسنرسل لك رمز التحقق اللازم لإعادة تعيين كلمة المرور';
 
   // =========================
   // Form Labels
@@ -50,6 +53,9 @@ class AppStrings {
   static const String password = 'كلمة المرور';
   static const String confirmPassword = 'تاكيد كلمة المرور';
 
+  static const String successTitle = 'تم بنجاح';
+  static const String forgetPasswordSuccess =
+      'تم ارسال رمز التحقق على بريدك الالكتروني';
   // =========================
   // Form Hints
   // =========================

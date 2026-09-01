@@ -25,7 +25,7 @@ class LoginTextFormFieldSection extends StatelessWidget {
         CustomTextFormField(
           controller: email,
           validator: Validator.validateEmail,
-          hintText: AppStrings.enterEmail,
+          hintText: AppStrings.userNameOrEmail,
           keyboardType: TextInputType.emailAddress,
           action: TextInputAction.next,
           suffixWidget: const Icon(

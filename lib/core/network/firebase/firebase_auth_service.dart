@@ -1,13 +1,13 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
+import 'package:injectable/injectable.dart';
 
+@injectable
 class FirebaseAuthService {
-  FirebaseAuthService({FirebaseAuth? auth, GoogleSignIn? googleSignIn})
-    : _auth = auth ?? FirebaseAuth.instance,
-      _googleSignIn = googleSignIn ?? GoogleSignIn.instance;
-
   final FirebaseAuth _auth;
   final GoogleSignIn _googleSignIn;
+
+  FirebaseAuthService(this._auth, this._googleSignIn);
 
   Future<UserCredential> createUserWithEmailAndPassword({
     required String email,
@@ -27,22 +27,38 @@ class FirebaseAuthService {
   }
 
   Future<UserCredential> signInWithGoogle() async {
-    final GoogleSignInAccount googleUser = await _googleSignIn.authenticate();
+    try {
+      final googleUser = await _googleSignIn.authenticate();
 
-    final GoogleSignInAuthentication googleAuth = googleUser.authentication;
+      final googleAuth = googleUser.authentication;
 
-    final credential = GoogleAuthProvider.credential(
-      idToken: googleAuth.idToken,
-    );
+      final credential = GoogleAuthProvider.credential(
+        idToken: googleAuth.idToken,
+      );
 
-    return _auth.signInWithCredential(credential);
+      return await _auth.signInWithCredential(credential);
+    } on FirebaseAuthException catch (e) {
+      print('GOOGLE FIREBASE ERROR: ${e.code}');
+      print('MESSAGE: ${e.message}');
+      rethrow;
+    } catch (e) {
+      print('GOOGLE ERROR: $e');
+      rethrow;
+    }
   }
 
   User? get currentUser => _auth.currentUser;
 
   Stream<User?> get authStateChanges => _auth.authStateChanges();
-  Future<void> forgotPassword({required String email}) {
-    return _auth.sendPasswordResetEmail(email: email);
+
+  Future<void> forgotPassword({required String email}) async {
+    try {
+      await _auth.sendPasswordResetEmail(email: email);
+    } on FirebaseAuthException catch (e) {
+      print('FORGOT PASSWORD ERROR: ${e.code}');
+      print('MESSAGE: ${e.message}');
+      rethrow;
+    }
   }
 
   Future<void> logOut() async {
