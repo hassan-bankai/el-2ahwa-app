@@ -4,7 +4,9 @@ import 'package:qahwa/core/network/firebase/firebase_auth_service.dart';
 import 'package:qahwa/core/network/firebase/firebase_cloud_service.dart';
 import 'package:qahwa/feature/auth/register/domain/entity/sign_up_entity.dart';
 import 'package:qahwa/feature/auth/register/domain/repo/sign_up_data_source_interface.dart';
+import 'package:injectable/injectable.dart';
 
+@Injectable(as: SignUpDataSourceInterface)
 class SignUpDataSourceImp implements SignUpDataSourceInterface {
   final FirebaseAuthService _firebaseAuthService;
   final FirestoreService _firestoreService;

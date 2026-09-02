@@ -10,6 +10,7 @@
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 
+import 'package:cloud_firestore/cloud_firestore.dart' as _i974;
 import 'package:firebase_auth/firebase_auth.dart' as _i59;
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:google_sign_in/google_sign_in.dart' as _i116;
@@ -28,6 +29,19 @@ import '../../feature/auth/login/domain/usecase/google_login_usecase.dart'
 import '../../feature/auth/login/domain/usecase/login_usecase.dart' as _i248;
 import '../../feature/auth/login/presentation/view_model/cubit/login_cubit.dart'
     as _i843;
+import '../../feature/auth/register/data/repo/sign_up_data_source_imp.dart'
+    as _i147;
+import '../../feature/auth/register/data/repo/sign_up_repo_imp.dart' as _i507;
+import '../../feature/auth/register/domain/repo/sign_up_data_source_interface.dart'
+    as _i50;
+import '../../feature/auth/register/domain/repo/sign_up_repo_interface.dart'
+    as _i923;
+import '../../feature/auth/register/domain/usecase/save_data_usecase.dart'
+    as _i787;
+import '../../feature/auth/register/domain/usecase/sign_up_usecase.dart'
+    as _i51;
+import '../../feature/auth/register/presentation/view_model/cubit/sign_up_cubit.dart'
+    as _i478;
 import '../../feature/onboarding/data/repo/onboarding_data_source_imp.dart'
     as _i938;
 import '../../feature/onboarding/data/repo/onboarding_repo_imp.dart' as _i959;
@@ -42,6 +56,7 @@ import '../../feature/onboarding/domain/usecase/save_onboarding_seen_usecase.dar
 import '../../feature/onboarding/presentation/view_model/cubit/onboarding_cubit.dart'
     as _i348;
 import '../network/firebase/firebase_auth_service.dart' as _i499;
+import '../network/firebase/firebase_cloud_service.dart' as _i106;
 import 'service_locator.dart' as _i105;
 
 extension GetItInjectableX on _i174.GetIt {
@@ -66,6 +81,9 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i116.GoogleSignIn>(),
       ),
     );
+    gh.factory<_i106.FirestoreService>(
+      () => _i106.FirestoreService(gh<_i974.FirebaseFirestore>()),
+    );
     gh.factory<_i474.IsOnboardingSeenUseCase>(
       () => _i474.IsOnboardingSeenUseCase(gh<_i441.OnboardingRepoInterface>()),
     );
@@ -73,8 +91,17 @@ extension GetItInjectableX on _i174.GetIt {
       () =>
           _i553.SaveOnboardingSeenUseCase(gh<_i441.OnboardingRepoInterface>()),
     );
+    gh.factory<_i50.SignUpDataSourceInterface>(
+      () => _i147.SignUpDataSourceImp(
+        gh<_i499.FirebaseAuthService>(),
+        gh<_i106.FirestoreService>(),
+      ),
+    );
     gh.factory<_i583.LoginDataSourceInterface>(
       () => _i246.LoginDataSourceImp(gh<_i499.FirebaseAuthService>()),
+    );
+    gh.factory<_i923.SignUpRepoInterface>(
+      () => _i507.SignUpRepoImp(gh<_i50.SignUpDataSourceInterface>()),
     );
     gh.factory<_i348.OnboardingCubit>(
       () => _i348.OnboardingCubit(
@@ -85,6 +112,12 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i671.LoginRepoInterface>(
       () => _i678.LoginRepoImp(gh<_i583.LoginDataSourceInterface>()),
     );
+    gh.factory<_i787.SaveUserDataUseCase>(
+      () => _i787.SaveUserDataUseCase(gh<_i923.SignUpRepoInterface>()),
+    );
+    gh.factory<_i51.SignUpUseCase>(
+      () => _i51.SignUpUseCase(gh<_i923.SignUpRepoInterface>()),
+    );
     gh.factory<_i124.ForgetPasswordUseCase>(
       () => _i124.ForgetPasswordUseCase(gh<_i671.LoginRepoInterface>()),
     );
@@ -93,6 +126,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i248.LoginUseCase>(
       () => _i248.LoginUseCase(gh<_i671.LoginRepoInterface>()),
+    );
+    gh.factory<_i478.SignUpCubit>(
+      () => _i478.SignUpCubit(gh<_i51.SignUpUseCase>()),
     );
     gh.factory<_i843.LoginCubit>(
       () => _i843.LoginCubit(

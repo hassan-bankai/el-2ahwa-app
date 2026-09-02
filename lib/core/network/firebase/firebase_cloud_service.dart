@@ -1,6 +1,8 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:injectable/injectable.dart';
 import 'package:qahwa/core/model/user/user_entity.dart';
 
+@injectable
 class FirestoreService {
   final FirebaseFirestore _firestore;
   FirestoreService(this._firestore);
