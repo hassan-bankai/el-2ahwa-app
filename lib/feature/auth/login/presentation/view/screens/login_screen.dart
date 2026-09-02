@@ -69,7 +69,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     child: Image.asset(AppAssets.logoImage),
                   ),
                   Text(
-                    AppStrings.loginWelcomeMessage,
+                    AppStrings.welcomeMessage,
                     style: appTheme.textTheme.labelMedium?.copyWith(
                       fontSize: 20,
                       fontWeight: .w600,
@@ -178,7 +178,10 @@ class _LoginScreenState extends State<LoginScreen> {
                                 ),
                                 recognizer: TapGestureRecognizer()
                                   ..onTap = () {
-                                    // Navigator.pushNamed(context, AppRoutes.);
+                                    Navigator.pushNamed(
+                                      context,
+                                      AppRoutes.signUpRoute,
+                                    );
                                   },
                               ),
                             ],

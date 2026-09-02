@@ -30,12 +30,12 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       onGenerateRoute: AppRouter.generateRoute,
-      // initialRoute: AppRoutes.loginRoute,
-      initialRoute: SharedPref.getBool(StorageKey.isOnboardingSeen)
-          ? FirebaseAuth.instance.currentUser == null
-                ? AppRoutes.loginRoute
-                : AppRoutes.testRoute
-          : AppRoutes.onboardingRoute,
+      initialRoute: AppRoutes.signUpRoute,
+      // initialRoute: SharedPref.getBool(StorageKey.isOnboardingSeen)
+      //     ? FirebaseAuth.instance.currentUser == null
+      //           ? AppRoutes.loginRoute
+      //           : AppRoutes.testRoute
+      //     : AppRoutes.onboardingRoute,
       theme: ThemeData(scaffoldBackgroundColor: AppColor.backgroundColor),
     );
   }

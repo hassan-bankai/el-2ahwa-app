@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:qahwa/core/common/widgets/custom_app_bar.dart';
 import 'package:qahwa/core/common/widgets/custom_btn_widget.dart';
 import 'package:qahwa/core/common/widgets/custom_text_form_field.dart';
 import 'package:qahwa/core/constant/app_assets.dart';
@@ -24,11 +25,7 @@ class ForgetPasswordScreen extends StatelessWidget {
     TextEditingController email = TextEditingController();
     final formKey = GlobalKey<FormState>();
     return Scaffold(
-      appBar: AppBar(
-        toolbarHeight: 32,
-        backgroundColor: AppColor.backgroundColor,
-        elevation: 0,
-        scrolledUnderElevation: 0,
+      appBar: customAppBar(
         leading: IconButton(
           onPressed: () => Navigator.pop(context),
           icon: const Icon(

@@ -23,8 +23,10 @@ class AppStrings {
   static const String skip = 'تخطي';
   static const String done = 'تم';
   static const String start = 'ابدأ';
-  static const String loginWelcomeMessage = 'مرحباً بك في قعدتك المفضلة';
+  static const String welcomeMessage = 'مرحباً بك في قعدتك المفضلة';
   static const String loginBtn = 'دخول';
+  static const String online = 'online';
+  static const String offline = 'offline';
 
   // =========================
   // Authentication
@@ -34,6 +36,7 @@ class AppStrings {
 
   static const String alreadyHaveAccount = 'Already have an account? ';
   static const String dontHaveAccount = "ليس لديك حساب؟ ";
+  static const String haveAnAccount = "لديك حساب بالفعل؟ ";
 
   static const String successRegisterToastMessage = 'Register successfully';
   static const String successRegisterMessage =
@@ -48,20 +51,29 @@ class AppStrings {
   // Form Labels
   // =========================
   static const String userNameOrEmail = 'اسم المستخدم او البريد الالكتروني';
-  static const String email = 'الايميل';
+  static const String signUpUserName = 'اسم المستخدم';
+  static const String emailLabel = 'البريد الالكتروني';
+
+  static const String passwordLabel = 'كلمة المرور';
+  static const String confirmPasswordLabel = 'تاكيد كلمة المرور';
   static const String phoneNumber = 'رقم الهاتف';
   static const String password = 'كلمة المرور';
   static const String confirmPassword = 'تاكيد كلمة المرور';
-
+  static const String signUpTitle = 'إنشاء حساب';
   static const String successTitle = 'تم بنجاح';
   static const String forgetPasswordSuccess =
       'تم ارسال رمز التحقق على بريدك الالكتروني';
+  static const String gender = 'جنسك';
+  static const String male = 'ذكر';
+  static const String female = 'انثى';
+  static const String signUpMessage = 'سجّل حسابك وخلّي كل قعدة أحلى';
+
   // =========================
   // Form Hints
   // =========================
-  static const String enterUserName = 'ادخل اسمك';
   static const String enterEmail = 'ادخل بريدك الالكتروني';
   static const String enterPhoneNumber = 'ادخل رقمك';
+  static const String enterSignUpUserName = 'ادخل اسم المستخدم';
   static const String enterPassword = 'ادخل كلمة المرور';
   static const String enterConfirmPassword = 'ادخل كلمة المرور';
   static const String forgetPassword = 'نسيت كلمة المرور؟';

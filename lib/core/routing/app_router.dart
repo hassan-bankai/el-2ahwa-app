@@ -5,7 +5,8 @@ import 'package:qahwa/core/routing/app_routes.dart';
 import 'package:qahwa/feature/auth/login/presentation/view/screens/forget_password_screen.dart';
 import 'package:qahwa/feature/auth/login/presentation/view/screens/login_screen.dart';
 import 'package:qahwa/feature/auth/login/presentation/view_model/cubit/login_cubit.dart';
-
+import 'package:qahwa/feature/auth/register/presentation/view/screens/sign_up_screen.dart';
+import 'package:qahwa/feature/auth/register/presentation/view_model/cubit/sign_up_cubit.dart';
 import 'package:qahwa/feature/onboarding/presentation/view/screens/onboarding_screen.dart';
 import 'package:qahwa/feature/onboarding/presentation/view_model/cubit/onboarding_cubit.dart';
 import 'package:qahwa/test.dart';
@@ -16,28 +17,60 @@ class AppRouter {
   static Route<dynamic> generateRoute(RouteSettings settings) {
     switch (settings.name) {
       case AppRoutes.onboardingRoute:
-        return MaterialPageRoute(
-          builder: (context) => BlocProvider(
+        return _fadeRoute(
+          settings,
+          BlocProvider(
             create: (context) => serviceLocator<OnboardingCubit>(),
             child: const OnboardingScreen(),
           ),
         );
+
       case AppRoutes.loginRoute:
-        return MaterialPageRoute(
-          builder: (context) => BlocProvider(
+        return _fadeRoute(
+          settings,
+          BlocProvider(
             create: (context) => serviceLocator<LoginCubit>(),
             child: const LoginScreen(),
           ),
         );
+
       case AppRoutes.forgetPasswordRoute:
-        return MaterialPageRoute(
-          builder: (context) => BlocProvider(
+        return _fadeRoute(
+          settings,
+          BlocProvider(
             create: (context) => serviceLocator<LoginCubit>(),
             child: const ForgetPasswordScreen(),
           ),
         );
+      case AppRoutes.signUpRoute:
+        return _fadeRoute(
+          settings,
+          BlocProvider(
+            create: (context) => serviceLocator<SignUpCubit>(),
+            child: const SignUpScreen(),
+          ),
+        );
       default:
-        return MaterialPageRoute(builder: (context) => const TestScreen());
+        return _fadeRoute(settings, const TestScreen());
     }
+  }
+
+  static PageRouteBuilder _fadeRoute(RouteSettings settings, Widget page) {
+    return PageRouteBuilder(
+      settings: settings,
+      transitionDuration: const Duration(milliseconds: 200),
+      reverseTransitionDuration: const Duration(milliseconds: 200),
+
+      pageBuilder: (context, animation, secondaryAnimation) {
+        return page;
+      },
+
+      transitionsBuilder: (context, animation, secondaryAnimation, child) {
+        return FadeTransition(
+          opacity: CurvedAnimation(parent: animation, curve: Curves.easeOut),
+          child: child,
+        );
+      },
+    );
   }
 }

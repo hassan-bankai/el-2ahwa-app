@@ -24,14 +24,19 @@ abstract class Validator {
     }
   }
 
-  static String? validateConfirmPassword(String? val, String? password) {
-    if (val == null || val.isEmpty) {
+  static String? validateConfirmPassword(
+    String? confirmPassword,
+    String? password,
+  ) {
+    if (confirmPassword == null || confirmPassword.trim().isEmpty) {
       return AppStrings.passwordCannotBeEmpty;
-    } else if (val != password) {
-      return AppStrings.confirmPasswordNotMatch;
-    } else {
-      return null;
     }
+
+    if (password == null || confirmPassword != password) {
+      return AppStrings.confirmPasswordNotMatch;
+    }
+
+    return null;
   }
 
   static String? validateName(String? val) {
