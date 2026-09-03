@@ -38,9 +38,9 @@ class AppStrings {
   static const String dontHaveAccount = "ليس لديك حساب؟ ";
   static const String haveAnAccount = "لديك حساب بالفعل؟ ";
 
-  static const String successRegisterToastMessage = 'Register successfully';
-  static const String successRegisterMessage =
-      'Your account has been created successfully.';
+  static const String successRegisterToastMessage = 'تم تسجيل الحساب بنجاح';
+
+  static const String successRegisterMessage = 'أصبح حسابك جاهز للإستخدام';
   static const String loginSuccessMessage = 'Login successfully';
   static const String errorTitle = 'حدث خطأ';
   static const String forgetPasswordTitle = 'نسيت كلمة المرور؟';

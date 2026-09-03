@@ -32,10 +32,10 @@ class _SignUpScreenState extends State<SignUpScreen> {
   @override
   void initState() {
     super.initState();
-    nameController = TextEditingController();
-    emailController = TextEditingController();
-    passwordController = TextEditingController();
-    passwordConfirm = TextEditingController();
+    nameController = TextEditingController(text: 'hassan amr');
+    emailController = TextEditingController(text: 'hassan11@gmail.com');
+    passwordController = TextEditingController(text: 'hassanAMR@123');
+    passwordConfirm = TextEditingController(text: 'hassanAMR@123');
   }
 
   @override
@@ -57,6 +57,12 @@ class _SignUpScreenState extends State<SignUpScreen> {
           }
           if (state is SignUpSuccess) {
             Navigator.pop(context);
+            AppToast.showToast(
+              context: context,
+              title: AppStrings.successRegisterToastMessage,
+              description: AppStrings.successRegisterMessage,
+              type: ToastificationType.success,
+            );
             Navigator.pushReplacementNamed(context, AppRoutes.loginRoute);
           }
           if (state is SignUpFailure) {

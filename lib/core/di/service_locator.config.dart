@@ -69,6 +69,9 @@ extension GetItInjectableX on _i174.GetIt {
     final firebaseModule = _$FirebaseModule();
     gh.lazySingleton<_i59.FirebaseAuth>(() => firebaseModule.firebaseAuth);
     gh.lazySingleton<_i116.GoogleSignIn>(() => firebaseModule.googleSignIn);
+    gh.lazySingleton<_i974.FirebaseFirestore>(
+      () => firebaseModule.firebaseFirestore,
+    );
     gh.factory<_i996.OnboardingDataSourceInterface>(
       () => _i938.OnboardingDataSourceImp(),
     );
@@ -84,6 +87,12 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i106.FirestoreService>(
       () => _i106.FirestoreService(gh<_i974.FirebaseFirestore>()),
     );
+    gh.factory<_i583.LoginDataSourceInterface>(
+      () => _i246.LoginDataSourceImp(
+        gh<_i499.FirebaseAuthService>(),
+        gh<_i106.FirestoreService>(),
+      ),
+    );
     gh.factory<_i474.IsOnboardingSeenUseCase>(
       () => _i474.IsOnboardingSeenUseCase(gh<_i441.OnboardingRepoInterface>()),
     );
@@ -97,26 +106,8 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i106.FirestoreService>(),
       ),
     );
-    gh.factory<_i583.LoginDataSourceInterface>(
-      () => _i246.LoginDataSourceImp(gh<_i499.FirebaseAuthService>()),
-    );
-    gh.factory<_i923.SignUpRepoInterface>(
-      () => _i507.SignUpRepoImp(gh<_i50.SignUpDataSourceInterface>()),
-    );
-    gh.factory<_i348.OnboardingCubit>(
-      () => _i348.OnboardingCubit(
-        gh<_i553.SaveOnboardingSeenUseCase>(),
-        gh<_i474.IsOnboardingSeenUseCase>(),
-      ),
-    );
     gh.factory<_i671.LoginRepoInterface>(
       () => _i678.LoginRepoImp(gh<_i583.LoginDataSourceInterface>()),
-    );
-    gh.factory<_i787.SaveUserDataUseCase>(
-      () => _i787.SaveUserDataUseCase(gh<_i923.SignUpRepoInterface>()),
-    );
-    gh.factory<_i51.SignUpUseCase>(
-      () => _i51.SignUpUseCase(gh<_i923.SignUpRepoInterface>()),
     );
     gh.factory<_i124.ForgetPasswordUseCase>(
       () => _i124.ForgetPasswordUseCase(gh<_i671.LoginRepoInterface>()),
@@ -124,11 +115,23 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i1006.GoogleLoginUsecase>(
       () => _i1006.GoogleLoginUsecase(gh<_i671.LoginRepoInterface>()),
     );
+    gh.factory<_i923.SignUpRepoInterface>(
+      () => _i507.SignUpRepoImp(gh<_i50.SignUpDataSourceInterface>()),
+    );
     gh.factory<_i248.LoginUseCase>(
       () => _i248.LoginUseCase(gh<_i671.LoginRepoInterface>()),
     );
-    gh.factory<_i478.SignUpCubit>(
-      () => _i478.SignUpCubit(gh<_i51.SignUpUseCase>()),
+    gh.factory<_i348.OnboardingCubit>(
+      () => _i348.OnboardingCubit(
+        gh<_i553.SaveOnboardingSeenUseCase>(),
+        gh<_i474.IsOnboardingSeenUseCase>(),
+      ),
+    );
+    gh.factory<_i787.SaveUserDataUseCase>(
+      () => _i787.SaveUserDataUseCase(gh<_i923.SignUpRepoInterface>()),
+    );
+    gh.factory<_i51.SignUpUseCase>(
+      () => _i51.SignUpUseCase(gh<_i923.SignUpRepoInterface>()),
     );
     gh.factory<_i843.LoginCubit>(
       () => _i843.LoginCubit(
@@ -136,6 +139,9 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i1006.GoogleLoginUsecase>(),
         gh<_i124.ForgetPasswordUseCase>(),
       ),
+    );
+    gh.factory<_i478.SignUpCubit>(
+      () => _i478.SignUpCubit(gh<_i51.SignUpUseCase>()),
     );
     return this;
   }

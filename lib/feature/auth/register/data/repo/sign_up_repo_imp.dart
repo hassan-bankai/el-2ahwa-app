@@ -13,6 +13,7 @@ class SignUpRepoImp implements SignUpRepoInterface {
   @override
   Future<UserEntity> signUp(SignUpEntity params) async {
     final user = await _dataSource.signUp(params);
+    await _dataSource.saveUserData(user);
     return user;
   }
 
