@@ -39,9 +39,14 @@ ThemeData appTheme = ThemeData(
       fontWeight: FontWeight.bold,
       color: const Color(0xffF2BE8C),
     ),
+    labelMedium: GoogleFonts.ibmPlexSansArabic(
+      fontSize: 16,
+      fontWeight: FontWeight.w500,
+      color: AppColor.secondaryTextColor,
+    ),
 
     /// Log In Text
-    displaySmall: TextStyle(
+    displaySmall: GoogleFonts.ibmPlexSansArabic(
       color: Color(0xFFD4C4B7),
       fontSize: 14,
       fontWeight: FontWeight.w500,
