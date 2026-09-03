@@ -9,6 +9,7 @@ class FirestoreService {
 
   /// Create a new user document
   Future<void> createUser({required UserEntity user}) async {
+    // ignore: avoid_print
     print('🔥 Firestore createUser called');
     await _firestore.collection('users').doc(user.uid).set({
       'uid': user.uid,

@@ -14,6 +14,7 @@ final GetIt serviceLocator = GetIt.instance;
   asExtension: true,
 )
 Future<void> configureDependencies() async {
+  // ignore: await_only_futures
   await serviceLocator.init();
 }
 
