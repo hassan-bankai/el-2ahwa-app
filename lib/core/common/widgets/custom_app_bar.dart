@@ -42,3 +42,24 @@ AppBar customAppBar({
     actionsPadding: actionsPadding,
   );
 }
+
+Widget appBarIconButton({
+  required IconData icon,
+  required VoidCallback onPressed,
+}) {
+  return Material(
+    color: const Color(0xFF251D17),
+    shape: const CircleBorder(
+      side: BorderSide(color: AppColor.primaryTextColor, width: .5),
+    ),
+    child: InkWell(
+      onTap: onPressed,
+      customBorder: const CircleBorder(),
+      child: SizedBox(
+        width: 50,
+        height: 50,
+        child: Icon(icon, size: 25, color: AppColor.primaryTextColor),
+      ),
+    ),
+  );
+}

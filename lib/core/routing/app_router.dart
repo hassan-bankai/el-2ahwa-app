@@ -9,6 +9,7 @@ import 'package:qahwa/feature/auth/register/presentation/view/screens/sign_up_sc
 import 'package:qahwa/feature/auth/register/presentation/view_model/cubit/sign_up_cubit.dart';
 import 'package:qahwa/feature/onboarding/presentation/view/screens/onboarding_screen.dart';
 import 'package:qahwa/feature/onboarding/presentation/view_model/cubit/onboarding_cubit.dart';
+import 'package:qahwa/feature/user_profile/presentation/view/screens/profile_screen.dart';
 import 'package:qahwa/test.dart';
 
 class AppRouter {
@@ -50,6 +51,16 @@ class AppRouter {
             child: const SignUpScreen(),
           ),
         );
+
+      case AppRoutes.profileRoute:
+        return _fadeRoute(
+          settings,
+          BlocProvider(
+            create: (context) => serviceLocator<SignUpCubit>(),
+            child: const ProfileScreen(),
+          ),
+        );
+
       default:
         return _fadeRoute(settings, const TestScreen());
     }

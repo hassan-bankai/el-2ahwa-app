@@ -27,6 +27,15 @@ class AppStrings {
   static const String loginBtn = 'دخول';
   static const String online = 'online';
   static const String offline = 'offline';
+  static const String profile = "الملف الشخصي";
+  static const String profileSettings = "اعدادات الملف الشخصي";
+  static const String editProfile = "تعديل الملف الشخصي";
+  static const String logout = "تسجيل الخروج";
+  static const String lastseen = "اخر ظهور";
+  static const String createdAccountAt = "تم الانشاء في ";
+  static const String level = 'المستوي ';
+  static const String duels = 'المباريات';
+  static const String wins = 'انتصارات';
 
   // =========================
   // Authentication
