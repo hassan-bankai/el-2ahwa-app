@@ -11,6 +11,7 @@
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 
 import 'package:cloud_firestore/cloud_firestore.dart' as _i974;
+import 'package:dio/dio.dart' as _i361;
 import 'package:firebase_auth/firebase_auth.dart' as _i59;
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:google_sign_in/google_sign_in.dart' as _i116;
@@ -55,6 +56,21 @@ import '../../feature/onboarding/domain/usecase/save_onboarding_seen_usecase.dar
     as _i553;
 import '../../feature/onboarding/presentation/view_model/cubit/onboarding_cubit.dart'
     as _i348;
+import '../../feature/user_profile/data/repo/profile_data_source_imp.dart'
+    as _i905;
+import '../../feature/user_profile/data/repo/profile_repo_imp.dart' as _i346;
+import '../../feature/user_profile/domain/repo/profile_data_source_interface.dart'
+    as _i399;
+import '../../feature/user_profile/domain/repo/profile_repo_interface.dart'
+    as _i557;
+import '../../feature/user_profile/domain/usecase/get_data_user_usecase.dart'
+    as _i150;
+import '../../feature/user_profile/domain/usecase/logout_usecase.dart' as _i309;
+import '../../feature/user_profile/domain/usecase/update_profile_usecase.dart'
+    as _i189;
+import '../../feature/user_profile/presentation/view_model/cubit/profile_cubit.dart'
+    as _i992;
+import '../network/cloudinary/cloudinary_services.dart' as _i92;
 import '../network/firebase/firebase_auth_service.dart' as _i499;
 import '../network/firebase/firebase_cloud_service.dart' as _i106;
 import 'service_locator.dart' as _i105;
@@ -67,13 +83,18 @@ extension GetItInjectableX on _i174.GetIt {
   }) {
     final gh = _i526.GetItHelper(this, environment, environmentFilter);
     final firebaseModule = _$FirebaseModule();
+    final networkModule = _$NetworkModule();
     gh.lazySingleton<_i59.FirebaseAuth>(() => firebaseModule.firebaseAuth);
     gh.lazySingleton<_i116.GoogleSignIn>(() => firebaseModule.googleSignIn);
     gh.lazySingleton<_i974.FirebaseFirestore>(
       () => firebaseModule.firebaseFirestore,
     );
+    gh.lazySingleton<_i361.Dio>(() => networkModule.dio);
     gh.factory<_i996.OnboardingDataSourceInterface>(
       () => _i938.OnboardingDataSourceImp(),
+    );
+    gh.factory<_i92.CloudinaryService>(
+      () => _i92.CloudinaryService(gh<_i361.Dio>()),
     );
     gh.factory<_i441.OnboardingRepoInterface>(
       () => _i959.OnboardingRepoImp(gh<_i996.OnboardingDataSourceInterface>()),
@@ -106,8 +127,32 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i106.FirestoreService>(),
       ),
     );
+    gh.factory<_i399.ProfileDataSourceInterface>(
+      () => _i905.ProfileDataSourceImp(
+        gh<_i499.FirebaseAuthService>(),
+        gh<_i106.FirestoreService>(),
+      ),
+    );
     gh.factory<_i671.LoginRepoInterface>(
       () => _i678.LoginRepoImp(gh<_i583.LoginDataSourceInterface>()),
+    );
+    gh.factory<_i557.ProfileRepoInterface>(
+      () => _i346.ProfileRepoImp(gh<_i399.ProfileDataSourceInterface>()),
+    );
+    gh.factory<_i150.GetDataUserUsecase>(
+      () => _i150.GetDataUserUsecase(
+        profileRepoInterface: gh<_i557.ProfileRepoInterface>(),
+      ),
+    );
+    gh.factory<_i309.LogoutUsecase>(
+      () => _i309.LogoutUsecase(
+        profileRepoInterface: gh<_i557.ProfileRepoInterface>(),
+      ),
+    );
+    gh.factory<_i189.UpdateProfileUsecase>(
+      () => _i189.UpdateProfileUsecase(
+        profileRepoInterface: gh<_i557.ProfileRepoInterface>(),
+      ),
     );
     gh.factory<_i124.ForgetPasswordUseCase>(
       () => _i124.ForgetPasswordUseCase(gh<_i671.LoginRepoInterface>()),
@@ -125,6 +170,14 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i348.OnboardingCubit(
         gh<_i553.SaveOnboardingSeenUseCase>(),
         gh<_i474.IsOnboardingSeenUseCase>(),
+      ),
+    );
+    gh.factory<_i992.ProfileCubit>(
+      () => _i992.ProfileCubit(
+        gh<_i150.GetDataUserUsecase>(),
+        gh<_i189.UpdateProfileUsecase>(),
+        gh<_i309.LogoutUsecase>(),
+        cloudinaryService: gh<_i92.CloudinaryService>(),
       ),
     );
     gh.factory<_i787.SaveUserDataUseCase>(
@@ -148,3 +201,5 @@ extension GetItInjectableX on _i174.GetIt {
 }
 
 class _$FirebaseModule extends _i105.FirebaseModule {}
+
+class _$NetworkModule extends _i105.NetworkModule {}

@@ -36,6 +36,10 @@ class AppStrings {
   static const String level = 'المستوي ';
   static const String duels = 'المباريات';
   static const String wins = 'انتصارات';
+  static const String saveChanges = 'حفظ التعديلات';
+  static const String updateProfileTitle = "تعديل الملف الشخصي";
+  static const String updateProfileSuccess = 'تم حفظ التعديلات بنجاح';
+  static const String updateProfileError = 'حدث خطأ في حفظ التعديلات';
 
   // =========================
   // Authentication

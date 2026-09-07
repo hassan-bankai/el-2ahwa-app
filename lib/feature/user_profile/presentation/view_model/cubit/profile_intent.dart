@@ -1,3 +1,5 @@
+import 'package:image_picker/image_picker.dart';
+
 sealed class ProfileIntent {
   const ProfileIntent();
 }
@@ -10,7 +12,8 @@ class EditProfileIntent extends ProfileIntent {
   final String name;
   final String email;
 
-  final String image;
+  final XFile? image;
+
   const EditProfileIntent({
     required this.name,
     required this.email,

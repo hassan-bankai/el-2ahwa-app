@@ -5,4 +5,6 @@ class AppRoutes {
   static const String forgetPasswordRoute = '/forgetPassword';
   static const String signUpRoute = '/signUp';
   static const String profileRoute = '/profile';
+  static const String updateProfileRoute = '/updateProfile';
+  static const String splashRoute = '/splash';
 }

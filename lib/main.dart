@@ -30,7 +30,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       onGenerateRoute: AppRouter.generateRoute,
-      initialRoute: AppRoutes.profileRoute,
+      initialRoute: AppRoutes.splashRoute,
       // initialRoute: SharedPref.getBool(StorageKey.isOnboardingSeen)
       //     ? FirebaseAuth.instance.currentUser == null
       //           ? AppRoutes.loginRoute

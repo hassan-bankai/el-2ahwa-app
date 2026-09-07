@@ -39,7 +39,7 @@ class _LoginScreenState extends State<LoginScreen> {
           }
           if (state is LoginSuccess) {
             Navigator.pop(context);
-            Navigator.pushReplacementNamed(context, AppRoutes.testRoute);
+            Navigator.pushReplacementNamed(context, AppRoutes.profileRoute);
           }
           if (state is LoginFailure) {
             Navigator.pop(context);
