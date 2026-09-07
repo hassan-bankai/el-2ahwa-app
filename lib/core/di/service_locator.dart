@@ -3,6 +3,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:get_it/get_it.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:injectable/injectable.dart';
+import 'package:dio/dio.dart';
 
 import 'service_locator.config.dart';
 
@@ -28,4 +29,10 @@ abstract class FirebaseModule {
 
   @lazySingleton
   FirebaseFirestore get firebaseFirestore => FirebaseFirestore.instance;
+}
+
+@module
+abstract class NetworkModule {
+  @lazySingleton
+  Dio get dio => Dio();
 }
