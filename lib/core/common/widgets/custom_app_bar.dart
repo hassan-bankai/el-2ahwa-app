@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:qahwa/core/theme/app_color.dart';
 
 AppBar customAppBar({
@@ -44,8 +45,9 @@ AppBar customAppBar({
 }
 
 Widget appBarIconButton({
-  required IconData icon,
+  IconData? icon,
   required VoidCallback onPressed,
+  FaIconData? faIcon,
 }) {
   return Material(
     color: const Color(0xFF251D17),
@@ -58,7 +60,9 @@ Widget appBarIconButton({
       child: SizedBox(
         width: 50,
         height: 50,
-        child: Icon(icon, size: 25, color: AppColor.primaryTextColor),
+        child: faIcon != null
+            ? FaIcon(faIcon, size: 25, color: AppColor.primaryTextColor)
+            : Icon(icon, size: 25, color: AppColor.primaryTextColor),
       ),
     ),
   );

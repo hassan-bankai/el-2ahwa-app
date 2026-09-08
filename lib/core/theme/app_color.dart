@@ -23,6 +23,7 @@ class AppColor {
   static const Color primaryGold = Color(0xFFD9A66F);
   // static const Color secondaryLayoutColor = Color(0xFF281C11);
   static const Color secondaryLayoutContainerColor = Color(0xff271A10);
+  static const Color chatContainer = Color(0xff261D15);
 
   static const Color textPrimary = Color(0xFFE8D8C8);
 

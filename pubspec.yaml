@@ -41,6 +41,7 @@ dependencies:
   firebase_messaging: ^16.6.0
   flutter:
     sdk: flutter
+  flutter_animate: ^4.5.2
   flutter_bloc: ^9.1.1
 
   flutter_launcher_icons: ^0.14.4
@@ -95,7 +96,9 @@ flutter:
   assets:
     - assets/icons/
     - assets/images/
-    - assets/images/splash/
+    - assets/splash/elements/
+    - assets/splash/layers/
+
   #   - images/a_dot_ham.jpeg
 
   # An image asset can refer to one or more resolution-specific "variants", see

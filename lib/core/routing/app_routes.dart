@@ -7,4 +7,5 @@ class AppRoutes {
   static const String profileRoute = '/profile';
   static const String updateProfileRoute = '/updateProfile';
   static const String splashRoute = '/splash';
+  static const String chatRoute = '/chat';
 }
