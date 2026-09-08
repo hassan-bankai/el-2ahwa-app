@@ -40,6 +40,10 @@ class AppStrings {
   static const String updateProfileTitle = "تعديل الملف الشخصي";
   static const String updateProfileSuccess = 'تم حفظ التعديلات بنجاح';
   static const String updateProfileError = 'حدث خطأ في حفظ التعديلات';
+  static const String appBarGameSectionTitle = 'الألعاب';
+  static const String groupSectionTitle = 'ألعاب جماعية';
+  static const String partySectionTitle = 'ألعاب الحفلات';
+  static const String groubCardButtonTitle = 'العب';
 
   // =========================
   // Authentication

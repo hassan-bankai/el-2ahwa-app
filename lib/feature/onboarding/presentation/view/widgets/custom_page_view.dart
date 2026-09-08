@@ -37,12 +37,12 @@ class CustomPageView extends StatelessWidget {
 
                   decoration: BoxDecoration(
                     color: AppColor.onboardingCardColor,
-                    borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
+                    borderRadius: BorderRadius.circular(AppSpacing.radius16),
                     border: Border.all(color: AppColor.shadowColor, width: 1),
                   ),
                   padding: AppSpacing.allX1,
                   child: ClipRRect(
-                    borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
+                    borderRadius: BorderRadius.circular(AppSpacing.radius16),
                     child: Image.asset(
                       onboardingList[index].image,
                       fit: BoxFit.cover,

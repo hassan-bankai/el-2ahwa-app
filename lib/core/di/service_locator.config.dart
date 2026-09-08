@@ -43,6 +43,18 @@ import '../../feature/auth/register/domain/usecase/sign_up_usecase.dart'
     as _i51;
 import '../../feature/auth/register/presentation/view_model/cubit/sign_up_cubit.dart'
     as _i478;
+import '../../feature/gamesection/data/repo/game_section_data_source_imp.dart'
+    as _i811;
+import '../../feature/gamesection/data/repo/game_section_repo_imp.dart'
+    as _i829;
+import '../../feature/gamesection/domain/repo/game_section_data_source_interface.dart'
+    as _i778;
+import '../../feature/gamesection/domain/repo/game_section_repo_interface.dart'
+    as _i936;
+import '../../feature/gamesection/domain/usecase/get_game_sections_usecase.dart'
+    as _i914;
+import '../../feature/gamesection/presentation/view_model/cubit/game_section_cubit.dart'
+    as _i889;
 import '../../feature/onboarding/data/repo/onboarding_data_source_imp.dart'
     as _i938;
 import '../../feature/onboarding/data/repo/onboarding_repo_imp.dart' as _i959;
@@ -90,14 +102,24 @@ extension GetItInjectableX on _i174.GetIt {
       () => firebaseModule.firebaseFirestore,
     );
     gh.lazySingleton<_i361.Dio>(() => networkModule.dio);
+    gh.factory<_i778.GameSectionDataSourceInterface>(
+      () => _i811.GameSectionDataSourceImp(),
+    );
     gh.factory<_i996.OnboardingDataSourceInterface>(
       () => _i938.OnboardingDataSourceImp(),
+    );
+    gh.factory<_i936.GameSectionRepoInterface>(
+      () =>
+          _i829.GameSectionRepoImp(gh<_i778.GameSectionDataSourceInterface>()),
     );
     gh.factory<_i92.CloudinaryService>(
       () => _i92.CloudinaryService(gh<_i361.Dio>()),
     );
     gh.factory<_i441.OnboardingRepoInterface>(
       () => _i959.OnboardingRepoImp(gh<_i996.OnboardingDataSourceInterface>()),
+    );
+    gh.factory<_i914.GetGameSectionsUseCase>(
+      () => _i914.GetGameSectionsUseCase(gh<_i936.GameSectionRepoInterface>()),
     );
     gh.factory<_i499.FirebaseAuthService>(
       () => _i499.FirebaseAuthService(
@@ -135,6 +157,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i671.LoginRepoInterface>(
       () => _i678.LoginRepoImp(gh<_i583.LoginDataSourceInterface>()),
+    );
+    gh.factory<_i889.GameSectionCubit>(
+      () => _i889.GameSectionCubit(gh<_i914.GetGameSectionsUseCase>()),
     );
     gh.factory<_i557.ProfileRepoInterface>(
       () => _i346.ProfileRepoImp(gh<_i399.ProfileDataSourceInterface>()),

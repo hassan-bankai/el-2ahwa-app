@@ -8,6 +8,9 @@ import 'package:qahwa/feature/auth/login/presentation/view/screens/login_screen.
 import 'package:qahwa/feature/auth/login/presentation/view_model/cubit/login_cubit.dart';
 import 'package:qahwa/feature/auth/register/presentation/view/screens/sign_up_screen.dart';
 import 'package:qahwa/feature/auth/register/presentation/view_model/cubit/sign_up_cubit.dart';
+import 'package:qahwa/feature/gamesection/presentation/view/screens/game_section_screen.dart';
+import 'package:qahwa/feature/gamesection/presentation/view_model/cubit/game_section_cubit.dart';
+import 'package:qahwa/feature/gamesection/presentation/view_model/cubit/game_section_intent.dart';
 import 'package:qahwa/feature/onboarding/presentation/view/screens/onboarding_screen.dart';
 import 'package:qahwa/feature/onboarding/presentation/view_model/cubit/onboarding_cubit.dart';
 import 'package:qahwa/feature/user_profile/presentation/view/screens/profile_screen.dart';
@@ -72,6 +75,16 @@ class AppRouter {
           BlocProvider(
             create: (context) => serviceLocator<ProfileCubit>(),
             child: const UpdateProfileScreen(),
+          ),
+        );
+      case AppRoutes.gameSectionRoute:
+        return _fadeRoute(
+          settings,
+          BlocProvider(
+            create: (context) =>
+                serviceLocator<GameSectionCubit>()
+                  ..handleIntent(const GetGameSectionsIntent()),
+            child: const GameSectionScreen(),
           ),
         );
       case AppRoutes.splashRoute:

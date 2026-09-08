@@ -13,12 +13,12 @@ abstract final class AppSpacing {
   static const double x7 = 96.0;
 
   // Radius
-  static const double radiusXs = 4.0;
-  static const double radiusSm = 8.0;
-  static const double radiusMd = 12.0;
-  static const double radiusLg = 16.0;
-  static const double radiusXl = 20.0;
-  static const double radius2xl = 24.0;
+  static const double radius4 = 4.0;
+  static const double radius8 = 8.0;
+  static const double radius12 = 12.0;
+  static const double radius16 = 16.0;
+  static const double radius20 = 20.0;
+  static const double radius24 = 24.0;
 
   // Padding
   static const EdgeInsets allX1 = EdgeInsets.all(x1);

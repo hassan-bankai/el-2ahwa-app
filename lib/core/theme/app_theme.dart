@@ -10,7 +10,10 @@ ThemeData appTheme = ThemeData(
       backgroundColor: AppColor.primaryColor,
       foregroundColor: AppColor.primaryBtnTextColor,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-      textStyle: TextStyle(fontSize: 20, fontWeight: FontWeight.w600),
+      textStyle: GoogleFonts.ibmPlexSansArabic(
+        fontSize: 20,
+        fontWeight: FontWeight.w600,
+      ),
       maximumSize: Size(double.infinity, 56),
       minimumSize: Size(double.infinity, 32),
     ),
@@ -22,7 +25,7 @@ ThemeData appTheme = ThemeData(
   scaffoldBackgroundColor: AppColor.backgroundColor,
   appBarTheme: AppBarTheme(
     backgroundColor: AppColor.backgroundColor,
-    titleTextStyle: TextStyle(
+    titleTextStyle: GoogleFonts.ibmPlexSansArabic(
       color: Color(0xFFFFDCBD),
       fontSize: 24,
       fontWeight: FontWeight.w700,
@@ -60,21 +63,21 @@ ThemeData appTheme = ThemeData(
     ),
 
     /// Large Headlines
-    displayLarge: TextStyle(
+    displayLarge: GoogleFonts.ibmPlexSansArabic(
       color: AppColor.primaryTextColor,
       fontSize: 48,
       fontWeight: FontWeight.w700,
     ),
 
     /// Games Title
-    titleSmall: TextStyle(
+    titleSmall: GoogleFonts.ibmPlexSansArabic(
       color: AppColor.primaryTextColor,
       fontSize: 16,
       fontWeight: FontWeight.w500,
     ),
 
     /// Main Headlines
-    titleMedium: TextStyle(
+    titleMedium: GoogleFonts.ibmPlexSansArabic(
       color: AppColor.primaryTextColor,
       fontSize: 24,
       fontWeight: FontWeight.w600,
