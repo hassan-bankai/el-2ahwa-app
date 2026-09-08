@@ -9,6 +9,7 @@ import 'package:qahwa/feature/auth/login/presentation/view_model/cubit/login_cub
 import 'package:qahwa/feature/auth/register/presentation/view/screens/sign_up_screen.dart';
 import 'package:qahwa/feature/auth/register/presentation/view_model/cubit/sign_up_cubit.dart';
 import 'package:qahwa/feature/chats/presentation/view/screens/chat_screen.dart';
+import 'package:qahwa/feature/chats/presentation/view_model/cubit/message_cubit.dart';
 import 'package:qahwa/feature/onboarding/presentation/view/screens/onboarding_screen.dart';
 import 'package:qahwa/feature/onboarding/presentation/view_model/cubit/onboarding_cubit.dart';
 import 'package:qahwa/feature/user_profile/presentation/view/screens/profile_screen.dart';
@@ -78,7 +79,13 @@ class AppRouter {
       case AppRoutes.splashRoute:
         return _fadeRoute(settings, const SplashScreen());
       case AppRoutes.chatRoute:
-        return _fadeRoute(settings, const ChatScreen());
+        return _fadeRoute(
+          settings,
+          BlocProvider(
+            create: (context) => serviceLocator<MessageCubit>(),
+            child: const ChatScreen(),
+          ),
+        );
       default:
         return _fadeRoute(settings, const TestScreen());
     }

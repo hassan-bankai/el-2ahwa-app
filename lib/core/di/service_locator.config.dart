@@ -43,6 +43,22 @@ import '../../feature/auth/register/domain/usecase/sign_up_usecase.dart'
     as _i51;
 import '../../feature/auth/register/presentation/view_model/cubit/sign_up_cubit.dart'
     as _i478;
+import '../../feature/chats/data/group_chats_data_source_imp.dart' as _i964;
+import '../../feature/chats/data/group_chats_repo_imp.dart' as _i947;
+import '../../feature/chats/domain/repo/group_chats_data_source_interface.dart'
+    as _i734;
+import '../../feature/chats/domain/repo/group_chats_repo_interface.dart'
+    as _i801;
+import '../../feature/chats/domain/usecase/delete_message_usecase.dart'
+    as _i452;
+import '../../feature/chats/domain/usecase/get_group_messages_usecase.dart'
+    as _i1012;
+import '../../feature/chats/domain/usecase/get_read_status_usecase.dart'
+    as _i403;
+import '../../feature/chats/domain/usecase/mark_message_as_read_usecase.dart'
+    as _i881;
+import '../../feature/chats/domain/usecase/send_group_message_usecase.dart'
+    as _i341;
 import '../../feature/onboarding/data/repo/onboarding_data_source_imp.dart'
     as _i938;
 import '../../feature/onboarding/data/repo/onboarding_repo_imp.dart' as _i959;
@@ -93,8 +109,44 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i996.OnboardingDataSourceInterface>(
       () => _i938.OnboardingDataSourceImp(),
     );
+    gh.factory<_i734.GroupChatsDataSourceInterface>(
+      () => _i964.GroupChatsDataSourceImpl(
+        firestore: gh<_i974.FirebaseFirestore>(),
+        auth: gh<_i59.FirebaseAuth>(),
+      ),
+    );
     gh.factory<_i92.CloudinaryService>(
       () => _i92.CloudinaryService(gh<_i361.Dio>()),
+    );
+    gh.factory<_i801.GroupChatsRepoInterface>(
+      () => _i947.GroupChatsRepoImpl(
+        dataSource: gh<_i734.GroupChatsDataSourceInterface>(),
+      ),
+    );
+    gh.factory<_i452.DeleteMessageUseCase>(
+      () => _i452.DeleteMessageUseCase(
+        repository: gh<_i801.GroupChatsRepoInterface>(),
+      ),
+    );
+    gh.factory<_i1012.GetGroupMessagesUseCase>(
+      () => _i1012.GetGroupMessagesUseCase(
+        repository: gh<_i801.GroupChatsRepoInterface>(),
+      ),
+    );
+    gh.factory<_i403.GetReadStatusUseCase>(
+      () => _i403.GetReadStatusUseCase(
+        repository: gh<_i801.GroupChatsRepoInterface>(),
+      ),
+    );
+    gh.factory<_i881.MarkMessageAsReadUseCase>(
+      () => _i881.MarkMessageAsReadUseCase(
+        repository: gh<_i801.GroupChatsRepoInterface>(),
+      ),
+    );
+    gh.factory<_i341.SendGroupMessageUseCase>(
+      () => _i341.SendGroupMessageUseCase(
+        repository: gh<_i801.GroupChatsRepoInterface>(),
+      ),
     );
     gh.factory<_i441.OnboardingRepoInterface>(
       () => _i959.OnboardingRepoImp(gh<_i996.OnboardingDataSourceInterface>()),
