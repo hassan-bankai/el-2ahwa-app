@@ -59,6 +59,8 @@ import '../../feature/chats/domain/usecase/mark_message_as_read_usecase.dart'
     as _i881;
 import '../../feature/chats/domain/usecase/send_group_message_usecase.dart'
     as _i341;
+import '../../feature/chats/presentation/view_model/cubit/message_cubit.dart'
+    as _i375;
 import '../../feature/onboarding/data/repo/onboarding_data_source_imp.dart'
     as _i938;
 import '../../feature/onboarding/data/repo/onboarding_repo_imp.dart' as _i959;
@@ -159,6 +161,13 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i106.FirestoreService>(
       () => _i106.FirestoreService(gh<_i974.FirebaseFirestore>()),
+    );
+    gh.factory<_i375.MessageCubit>(
+      () => _i375.MessageCubit(
+        getGroupMessagesUseCase: gh<_i1012.GetGroupMessagesUseCase>(),
+        sendGroupMessageUseCase: gh<_i341.SendGroupMessageUseCase>(),
+        firebaseAuthService: gh<_i499.FirebaseAuthService>(),
+      ),
     );
     gh.factory<_i583.LoginDataSourceInterface>(
       () => _i246.LoginDataSourceImp(
