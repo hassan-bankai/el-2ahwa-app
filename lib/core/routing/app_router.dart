@@ -3,6 +3,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:qahwa/core/common/screens/splash/splash_screen.dart';
 import 'package:qahwa/core/di/service_locator.dart';
 import 'package:qahwa/core/routing/app_routes.dart';
+import 'package:qahwa/feature/auth/app_section/presentation/view/screens/app_section.dart';
+import 'package:qahwa/feature/auth/app_section/presentation/view_model/cubit/navigation_bar_cubit.dart';
 import 'package:qahwa/feature/auth/login/presentation/view/screens/forget_password_screen.dart';
 import 'package:qahwa/feature/auth/login/presentation/view/screens/login_screen.dart';
 import 'package:qahwa/feature/auth/login/presentation/view_model/cubit/login_cubit.dart';
@@ -84,6 +86,14 @@ class AppRouter {
           BlocProvider(
             create: (context) => serviceLocator<MessageCubit>(),
             child: const ChatScreen(),
+          ),
+        );
+      case AppRoutes.appSection:
+        return _fadeRoute(
+          settings,
+          BlocProvider(
+            create: (context) => serviceLocator<NavigationBarCubit>(),
+            child: const AppSection(),
           ),
         );
       default:

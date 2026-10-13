@@ -17,6 +17,8 @@ import 'package:get_it/get_it.dart' as _i174;
 import 'package:google_sign_in/google_sign_in.dart' as _i116;
 import 'package:injectable/injectable.dart' as _i526;
 
+import '../../feature/auth/app_section/presentation/view_model/cubit/navigation_bar_cubit.dart'
+    as _i607;
 import '../../feature/auth/login/data/repo/login_data_source_imp.dart' as _i246;
 import '../../feature/auth/login/data/repo/login_repo_imp.dart' as _i678;
 import '../../feature/auth/login/domain/repo/login_data_souce_interface.dart'
@@ -102,6 +104,7 @@ extension GetItInjectableX on _i174.GetIt {
     final gh = _i526.GetItHelper(this, environment, environmentFilter);
     final firebaseModule = _$FirebaseModule();
     final networkModule = _$NetworkModule();
+    gh.factory<_i607.NavigationBarCubit>(() => _i607.NavigationBarCubit());
     gh.lazySingleton<_i59.FirebaseAuth>(() => firebaseModule.firebaseAuth);
     gh.lazySingleton<_i116.GoogleSignIn>(() => firebaseModule.googleSignIn);
     gh.lazySingleton<_i974.FirebaseFirestore>(

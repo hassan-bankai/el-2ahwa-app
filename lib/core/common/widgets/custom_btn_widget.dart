@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:qahwa/core/theme/app_color.dart';
 import 'package:qahwa/core/theme/app_decoration.dart';
-import 'package:qahwa/core/theme/app_theme.dart';
 
 class CustomBtnWidget extends StatelessWidget {
   const CustomBtnWidget({
